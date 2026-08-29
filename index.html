@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student Growth Portfolio — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f2;--panel:#fff;--text:#26302b;--muted:#6f7873;--sage:#809987;--sage2:#e8eee9;--dark:#5f7866;--border:#dfe6e1;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif}
+.demo-banner{position:sticky;top:0;z-index:20;background:#26302b;color:#fff;padding:9px 14px;text-align:center;font-size:10px}
+.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+aside{height:calc(100vh - 32px);position:sticky;top:32px;background:#f0f3ef;border-right:1px solid var(--border);padding:22px 18px}
+.brand{font-size:16px;font-weight:700;line-height:1.3;margin:2px 8px 22px}.brand small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:5px}
+nav{display:grid;gap:6px}nav button,.mobile-nav button{border:0;background:transparent;text-align:left;color:var(--muted);padding:11px 12px;border-radius:12px;font:500 12px Poppins;cursor:pointer}
+nav button.active{background:#fff;color:var(--text)}
+main{padding:28px clamp(18px,4vw,54px) 60px;min-width:0}.page{display:none;max-width:1060px;margin:0 auto}.page.active{display:block}
+.head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}h1{font-size:28px;margin:0 0 6px}.head p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;max-width:650px}
+.btn{border:1px solid var(--border);background:var(--sage2);padding:9px 12px;border-radius:11px;font:600 10px Poppins;color:var(--dark)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+.metric{padding:18px}.metric b{display:block;font-size:30px}.metric span{font-size:10px;color:var(--muted)}
+.panel{padding:19px;margin-top:13px}.panel h2{font-size:14px;margin:0 0 12px}.progress-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}
+.progress-bg{height:10px;background:#edf0ed;border-radius:99px;overflow:hidden}.progress{height:100%;width:72%;background:var(--sage)}
+.guide{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.guide div{background:var(--sage2);border-radius:13px;padding:12px;font-size:10px;line-height:1.5}.guide b{display:block;font-size:11px;margin-bottom:3px}
+.list{display:grid;gap:10px}.item{padding:15px;background:#fff;border:1px solid var(--border);border-radius:15px}.item h3{font-size:12px;margin:0 0 4px}.item p{font-size:10px;color:var(--muted);line-height:1.55;margin:4px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font-size:9px;font-weight:600;background:var(--sage2);padding:4px 8px;border-radius:99px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.skill{padding:14px;background:#fff;border:1px solid var(--border);border-radius:15px}.skill h3{font-size:11px;margin:0 0 9px}.skill-meta{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:9px;color:var(--muted)}
+.level{height:7px;background:#edf0ed;border-radius:99px;margin-top:7px;overflow:hidden}.level span{display:block;height:100%;background:var(--sage)}
+.future{display:grid;grid-template-columns:1fr;gap:12px}.future-section{padding:18px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+.future-head h2{font-size:13px;margin:0 0 3px}.future-head p{font-size:9px;color:var(--muted);margin:0}.future-card{border:1px solid var(--border);background:#fbfcfa;border-radius:12px;padding:10px 11px;font-size:10px;margin-top:7px}
+.cta{margin-top:22px;padding:20px;background:#26302b;color:#fff;border-radius:18px}.cta h2{margin:0 0 5px;font-size:15px}.cta p{margin:0;color:#d9dfdb;font-size:10px;line-height:1.6}.mobile-nav{display:none}
+@media(max-width:850px){.app{display:block}aside{display:none}main{padding:16px 14px 60px}.mobile-nav{display:flex;position:sticky;top:32px;z-index:15;overflow-x:auto;background:rgba(247,247,242,.97);gap:6px;padding:9px 0 12px;margin-bottom:12px}.mobile-nav button{flex:0 0 auto;border:1px solid var(--border);background:#fff;padding:8px 11px;border-radius:99px}.mobile-nav button.active{background:var(--dark);color:#fff}.guide{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.head{display:block}.head .btn{margin-top:11px}}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="demo-banner"><b>INTERACTIVE PREVIEW</b> · Sample data only · Saving and editing are in the full version</div>
+<div class="app">
+<aside>
+<div class="brand">Student Growth Portfolio<small>Track what you do. Build your future.</small></div>
+<nav id="nav"></nav>
+</aside>
+<main>
+<div class="mobile-nav" id="mobileNav"></div>
+
+<section class="page active" id="home">
+<div class="head"><div><h1>Hi, Aisha</h1><p>A student portfolio that turns activities into evidence of skills, achievements and growth.</p></div><button class="btn">Demo mode</button></div>
+<div class="metrics">
+<div class="card metric"><b>6</b><span>Activities</span></div><div class="card metric"><b>3</b><span>Achievements</span></div><div class="card metric"><b>8</b><span>Skills Assessed</span></div><div class="card metric"><b>2</b><span>Skills to Improve</span></div>
+</div>
+<div class="panel"><div class="progress-row"><b>Portfolio progress</b><span>72%</span></div><div class="progress-bg"><div class="progress"></div></div></div>
+<div class="panel"><h2>Start here</h2><div class="guide">
+<div><b>1 · Activities</b>Add what you actually do.</div><div><b>2 · Achievements</b>Record results you are proud of.</div><div><b>3 · Skills</b>Identify what experiences developed.</div><div><b>4 · Evidence</b>Prove skills with real examples.</div><div><b>5 · Future Me</b>Turn progress into future-ready material.</div>
+</div></div>
+<div class="panel"><h2>My current focus</h2><div class="item"><h3>Public Speaking</h3><p>Next step: volunteer to present our next group project.</p></div></div>
+</section>
+
+<section class="page" id="activities">
+<div class="head"><div><h1>Activities</h1><p>See how normal school and outside-school experiences become useful portfolio evidence.</p></div><button class="btn">+ Add · Full version</button></div>
+<div class="list">
+<div class="item"><h3>Basketball Club</h3><p>Team member · Sports · Jan 2026 – Present</p><p><b>Contribution:</b> Helped coordinate attendance and encouraged newer players.</p><div class="tags"><span class="tag">Teamwork</span><span class="tag">Communication</span></div></div>
+<div class="item"><h3>Robotics Project</h3><p>Design & presentation · Project · Mar – Aug 2026</p><p><b>Contribution:</b> Organised testing feedback and presented the final prototype.</p><div class="tags"><span class="tag">Problem Solving</span><span class="tag">Teamwork</span><span class="tag">Public Speaking</span></div></div>
+<div class="item"><h3>Community Clean-Up</h3><p>Volunteer · Volunteering · Jul 2026</p><p><b>Reflection:</b> Small actions become more effective when people coordinate clearly.</p><div class="tags"><span class="tag">Initiative</span><span class="tag">Communication</span></div></div>
+</div></section>
+
+<section class="page" id="skills">
+<div class="head"><div><h1>Skills</h1><p>Students rate skills honestly and connect them to real evidence instead of making vague claims.</p></div><button class="btn">Editing · Full version</button></div>
+<div class="skills">
+<div class="skill"><h3>Teamwork</h3><div class="skill-meta"><span>Strong · Basketball + robotics</span><span>4/5</span></div><div class="level"><span style="width:85%"></span></div></div>
+<div class="skill"><h3>Problem Solving</h3><div class="skill-meta"><span>Good · Prototype testing</span><span>4/5</span></div><div class="level"><span style="width:75%"></span></div></div>
+<div class="skill"><h3>Public Speaking</h3><div class="skill-meta"><span>Developing · Class presentation</span><span>2/5</span></div><div class="level"><span style="width:42%"></span></div></div>
+<div class="skill"><h3>Leadership</h3><div class="skill-meta"><span>Developing · Small team tasks</span><span>3/5</span></div><div class="level"><span style="width:56%"></span></div></div>
+</div></section>
+
+<section class="page" id="future">
+<div class="head"><div><h1>Future Me</h1><p>A summary of what the student can prove, what they achieved and what they want to develop next.</p></div><button class="btn">+ Add cards · Full version</button></div>
+<div class="future">
+<div class="future-section"><div class="future-head"><h2>My Strongest Skills</h2><p>Skills supported by evidence.</p></div><div class="future-card">Teamwork — developed through basketball and robotics</div><div class="future-card">Problem Solving — prototype testing and troubleshooting</div></div>
+<div class="future-section"><div class="future-head"><h2>My Best Achievements</h2><p>Results and milestones worth remembering.</p></div><div class="future-card">Innovation Challenge — National Finalist</div></div>
+<div class="future-section"><div class="future-head"><h2>Experiences I Can Mention</h2><p>Useful for future CVs and applications.</p></div><div class="future-card">Robotics Project — prototype design and presentation</div><div class="future-card">Basketball Club — teamwork under pressure</div></div>
+<div class="future-section"><div class="future-head"><h2>Skills I Still Need</h2><p>Areas to intentionally develop.</p></div><div class="future-card">Public Speaking</div><div class="future-card">Leadership</div></div>
+<div class="future-section"><div class="future-head"><h2>Goals I Have Reached</h2><p>Things already completed or improved.</p></div><div class="future-card">Presented the robotics prototype to competition judges</div></div>
+<div class="future-section"><div class="future-head"><h2>My Next Goals</h2><p>What Future Me should be able to say next.</p></div><div class="future-card">Lead one small project before the end of the school year</div></div>
+</div></section>
+
+<div class="cta"><h2>This is the preview.</h2><p>The paid version lets students add, edit and save their own activities, achievements, skills, evidence, skill gaps, stories and Future Me cards, with local backup and restore.</p></div>
+</main></div>
+<script>
+const pages=[["home","Home"],["activities","Activities"],["skills","Skills"],["future","Future Me"]];
+function makeNav(id){const el=document.getElementById(id);el.innerHTML=pages.map((p,i)=>`<button data-page="${p[0]}" class="${i===0?"active":""}" onclick="showPage('${p[0]}')">${p[1]}</button>`).join("")}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})}
+makeNav("nav");makeNav("mobileNav");
+</script>
+</body></html>
